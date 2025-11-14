@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import PageTransition from "@/components/layout/PageTransition";
+import { NavigationMenuDemo } from "@/components/layout/Navbar";
+import FloatingAI from "@/components/Floatingai";
+import Footer from "@/components/layout/Footer"; //
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +34,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        {/* === Navbar tampil di semua halaman === */}
+        <NavigationMenuDemo />
+
+        {/* === Efek transisi antar halaman === */}
+        <PageTransition>{children}</PageTransition>
+
+        {/* === Footer tampil di semua halaman === */}
+    <Footer />
+
+        {/* === Floating AI === */}
+        <FloatingAI />
       </body>
     </html>
   );
